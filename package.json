@@ -15,15 +15,26 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "build": "rm -rf dist && tsc",
+    "build": "rimraf dist && tsc",
     "dev": "tsc && node --trace-warnings ./dist/index.js",
-    "oauth:install": "node dist/app/containers/user-section/authentication/ui/cli/commands/oauth-install-command.js"
+    "oauth:install": "node dist/app/containers/user-section/authentication/ui/cli/commands/oauth-install-command.js",
+    "docker:up": "docker-compose --env-file .env up -d",
+    "docker:rebuild": "docker-compose up -d --build --force-recreate",
+    "docker:down": "docker-compose down",
+    "migrate": "typeorm migration:run -d ./dist/app/ship/data-sources/mariadb.js",
+    "migrate:revert": "typeorm migration:revert -d ./dist/app/ship/data-sources/mariadb.js",
+    "db:wipe": "typeorm schema:drop -d ./dist/app/ship/data-sources/mariadb.js",
+    "db:seed": "node dist/app/ship/commands/db-seed-command.js",
+    "model:generate": "typeorm entity:create ModelTemplate",
+    "subscriber:generate": "typeorm subscriber:create SubscriberTemplate",
+    "migration:generate": "typeorm migration:create migration-template"
   },
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",
     "@types/cookie-parser": "^1.4.10",
     "@types/express": "^5.0.6",
     "@types/node": "^25.6.0",
+    "rimraf": "^6.1.3",
     "typescript": "^6.0.2"
   },
   "dependencies": {
@@ -34,6 +45,7 @@
     "dotenv": "^17.4.1",
     "express": "^5.2.1",
     "joi": "^18.1.2",
+    "mysql": "^2.18.1",
     "typeorm": "^0.3.28",
     "winston": "^3.19.0",
     "winston-daily-rotate-file": "^5.0.0"
