@@ -3,6 +3,8 @@ import hashConfig from '../../../configs/hash-config.js';
 import type PortoBaseParent from '../parents/porto-base-parent.js';
 import type PortoBaseParentInterface from '../contracts/porto-base-parent-interface.js';
 import Singleton from '../support/singleton.js';
+import path from 'node:path';
+import fs from 'node:fs/promises';
 
 export function asyncSleep(seconds: number): Promise<void> {
   return new Promise(resolve => setTimeout(resolve, seconds * 1000));
@@ -49,3 +51,32 @@ export function applyMixins(derivedCtor: any, baseCtors: any[]) {
 export function singleton<T extends PortoBaseParent>(cls: PortoBaseParentInterface<T>): T {
   return Singleton.instance(cls as any) as T;
 }
+
+export async function writeEnvValue(key: string, value: string): Promise<void> {
+    const envPath = path.resolve(process.cwd(), '.env');
+
+    let envContent = '';
+    try {
+      envContent = await fs.readFile(envPath, 'utf-8');
+    } catch {
+      envContent = '';
+    }
+
+    const escapedValue = value.replace(/\n/g, '\\n');
+    const line = `${ key }=${ escapedValue }`;
+    const regex = new RegExp(`^${ key }=.*$`, 'm');
+
+    if (regex.test(envContent)) {
+      envContent = envContent.replace(regex, line);
+    } else {
+      if (envContent.length > 0 && !envContent.endsWith('\n')) {
+        envContent += '\n';
+      }
+
+      envContent += line + '\n';
+    }
+
+    await fs.writeFile(envPath, envContent, 'utf-8');
+
+    console.log(`${ key } .env обновлен`);
+  }
