@@ -15,7 +15,8 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "rm -rf dist && tsc",
+    "dev": "tsc && node --trace-warnings ./dist/index.js"
   },
   "devDependencies": {
     "@types/cookie-parser": "^1.4.10",
