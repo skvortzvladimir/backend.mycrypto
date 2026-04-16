@@ -18,5 +18,5 @@ export class UserConfirmation extends Model {
   
   @OneToOne(() => User)
   @JoinColumn({name: 'user_id'})
-  user: Relation<User>;
+  user!: Relation<User>;
 }

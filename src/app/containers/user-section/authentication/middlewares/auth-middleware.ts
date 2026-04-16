@@ -1,12 +1,12 @@
 import OAuth2Server from '@node-oauth/oauth2-server';
-import type { NextFunction, Response } from 'express';
+import type { NextFunction, RequestHandler, Response } from 'express';
 import oauthServer from '../services/oauth-server.js';
 import type Request from '../../../../ship/contracts/request.js';
 import {User} from '../../user/models/user.js';
 import OverloadOauthServerActivityAction from '../actions/overload-oauth-server-activity-action.js';
 import HandleServerErrorResponseTask from '../../../../ship/tasks/handle-server-error-response-task.js';
 
-const authMiddleware = async (request: Request, response: Response, next: NextFunction) => {
+const authMiddleware: RequestHandler = async (request: Request, response: Response, next: NextFunction) => {
   const oauthRequest = new OAuth2Server.Request(request);
   const oauthResponse = new OAuth2Server.Response(response);
   

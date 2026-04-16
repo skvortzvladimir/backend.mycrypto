@@ -16,6 +16,8 @@ type AppConfig = {
   env: string,
   timezone: string,
   frontUrl: string,
+  superAdminEmail: string,
+  superAdminPassword: string,
 };
 
 const appConfig: AppConfig = {
@@ -30,6 +32,8 @@ const appConfig: AppConfig = {
   env: process.env.APP_ENV || 'production',
   timezone: TimezoneType.MOSCOW,
   frontUrl: process.env.APP_FRONT_URL || '127.0.0.1',
+  superAdminEmail: process.env.SUPER_ADMIN_EMAIL as string,
+  superAdminPassword: process.env.SUPER_ADMIN_PASSWORD as string,
 };
 
 export default appConfig;
