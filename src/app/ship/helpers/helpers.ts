@@ -53,30 +53,35 @@ export function singleton<T extends PortoBaseParent>(cls: PortoBaseParentInterfa
 }
 
 export async function writeEnvValue(key: string, value: string): Promise<void> {
-    const envPath = path.resolve(process.cwd(), '.env');
+  const envPath = path.resolve(process.cwd(), '.env');
 
-    let envContent = '';
-    try {
-      envContent = await fs.readFile(envPath, 'utf-8');
-    } catch {
-      envContent = '';
-    }
-
-    const escapedValue = value.replace(/\n/g, '\\n');
-    const line = `${ key }=${ escapedValue }`;
-    const regex = new RegExp(`^${ key }=.*$`, 'm');
-
-    if (regex.test(envContent)) {
-      envContent = envContent.replace(regex, line);
-    } else {
-      if (envContent.length > 0 && !envContent.endsWith('\n')) {
-        envContent += '\n';
-      }
-
-      envContent += line + '\n';
-    }
-
-    await fs.writeFile(envPath, envContent, 'utf-8');
-
-    console.log(`${ key } .env обновлен`);
+  let envContent = '';
+  try {
+    envContent = await fs.readFile(envPath, 'utf-8');
+  } catch {
+    envContent = '';
   }
+
+  const escapedValue = value.replace(/\n/g, '\\n');
+  const line = `${ key }=${ escapedValue }`;
+  const regex = new RegExp(`^${ key }=.*$`, 'm');
+
+  if (regex.test(envContent)) {
+    envContent = envContent.replace(regex, line);
+  } else {
+    if (envContent.length > 0 && !envContent.endsWith('\n')) {
+      envContent += '\n';
+    }
+
+    envContent += line + '\n';
+  }
+
+  await fs.writeFile(envPath, envContent, 'utf-8');
+
+  console.log(`${ key } .env обновлен`);
+}
+
+export function roundWithPrecision(value: any, precision: any) {
+  const factor = Math.pow(10, precision);
+  return Math.round(value * factor) / factor;
+}
