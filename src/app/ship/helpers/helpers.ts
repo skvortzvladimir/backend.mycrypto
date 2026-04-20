@@ -85,3 +85,37 @@ export function roundWithPrecision(value: any, precision: any) {
   const factor = Math.pow(10, precision);
   return Math.round(value * factor) / factor;
 }
+
+export function arrayFromString(input: string): Array<string | number> {
+  if (!input) {
+    return [];
+  }
+
+  let str = input.trim();
+
+  if (str === '' || str === '[]') {
+    return [];
+  }
+
+  if (str.startsWith('[') && str.endsWith(']')) {
+    str = str.slice(1, -1);
+  }
+
+  return str
+  .split(',')
+  .map(s => s.trim())
+  .filter(s => s !== '')
+  .map(v => {
+    const converted = parseInt(v);
+
+    if (isNaN(converted)) {
+        return v;
+    }
+
+    return converted;
+  });
+}
+
+export function hasKey(key: string, object: Object): boolean {
+  return key in object;
+}

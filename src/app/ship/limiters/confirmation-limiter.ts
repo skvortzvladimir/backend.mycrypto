@@ -10,6 +10,6 @@ export const confirmationLimiter = rateLimit({
   standardHeaders: 'draft-8',
   legacyHeaders: false,
   message: {
-    message: LimiterMessages.AUTH_LIMIT,
+    message: LimiterMessages.CONFIRMATION_LIMIT,
   },
 });

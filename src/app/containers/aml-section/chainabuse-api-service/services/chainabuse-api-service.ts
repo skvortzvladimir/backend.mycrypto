@@ -5,7 +5,7 @@ import type { ChainabuseApiResponseDto } from '../dto/chainabuse-api-response-dt
 import type { ChainabuseCheckCryptoAddressParametersDto } from '../dto/chainabuse-check-crypto-address-parameters-dto.js';
 import { ChainabuseEndpointsEnum } from '../enums/chainabuse-endpoints-enum.js';
 
-export default class DigisellerApiService extends Service {
+export default class ChainabuseApiService extends Service {
   protected apiUrl: string;
   protected apiKey: string;
 

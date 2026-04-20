@@ -3,7 +3,7 @@ import type { SupportedChainChainabuse } from "../types/supported-chain-chainabu
 export type ChainabuseCheckCryptoAddressParametersDto = {
   address: string;
   chain: SupportedChainChainabuse;
-  checked?: boolean;
-  trusted?: boolean;
-  perPage?: number;
+  checked?: boolean | undefined;
+  trusted?: boolean | undefined;
+  perPage?: number | undefined;
 };
