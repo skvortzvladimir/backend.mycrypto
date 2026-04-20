@@ -1,0 +1,20 @@
+import express, {type Express} from 'express';
+import appConfig from './configs/app-config.js';
+import cookieParser from 'cookie-parser';
+import validatorInitializationMiddleware from './app/ship/middlewares/validator-initialization-middleware.js';
+import Router from './app/ship/support/router.js';
+
+let app: Express = express();
+const host: string = appConfig.host;
+const port: number = appConfig.port;
+
+app.use(express.json({ limit: '10mb' }));
+app.use(cookieParser());
+app.use(validatorInitializationMiddleware);
+app.set('trust proxy', true);
+
+app = Router.boot(app);
+
+app.listen(port, host, () => {
+  console.log(`[server]: Server is running at http://${ host }:${ port }`);
+});

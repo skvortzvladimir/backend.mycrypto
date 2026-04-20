@@ -1,0 +1,20 @@
+import type { Router } from "express";
+import confirmationUser from "../../containers/user-section/user/ui/api/routes/confirmation-user.js";
+import createConfirmationUser from "../../containers/user-section/user/ui/api/routes/create-confirmation-user.js";
+import findUser from "../../containers/user-section/user/ui/api/routes/find-user.js";
+import loginUser from "../../containers/user-section/user/ui/api/routes/login-user.js";
+import registerUser from "../../containers/user-section/user/ui/api/routes/register-user.js";
+import checkChainabuse from "../../containers/aml-section/chainabuse/ui/api/routes/check-chainabuse.js";
+
+export default class RouteKernel
+{
+  public static routes: Array<Router> = [
+    confirmationUser,
+    createConfirmationUser,
+    findUser,
+    loginUser,
+    registerUser,
+
+    checkChainabuse,
+  ];
+};
