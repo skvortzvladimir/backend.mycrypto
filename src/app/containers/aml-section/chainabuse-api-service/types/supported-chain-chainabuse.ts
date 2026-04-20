@@ -1,0 +1,16 @@
+export type SupportedChainChainabuse =
+  | 'BTC'
+  | 'ETH'
+  | 'TRON'
+  | 'SOL'
+  | 'POLYGON'
+  | 'BINANCE'
+  | 'HBAR'
+  | 'CARDANO'
+  | 'LITECOIN'
+  | 'AVALANCHE'
+  | 'MULTIVERSX'
+  | 'ARBITRUM'
+  | 'ALGORAND'
+  | 'BASE'
+  | 'TON';
