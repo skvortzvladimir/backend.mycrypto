@@ -7,8 +7,8 @@ import RegisterUserTransformer from '../transformers/register-user-transformer.j
 import {HttpStatuses} from '../../../../../../ship/enums/http-statuses.js';
 import AssignRolesToUserTask from '../../../../authorization/tasks/assign-roles-to-user-task.js';
 import CreateUserSubAction from '../../../sub-actions/create-user-sub-action.js';
-import CreateUserConfirmationSubAction from '../../../../authorization/sub-actions/create-user-confirmation-sub-action.js';
 import authConfig from '../../../../../../../configs/auth-config.js';
+import CreateConfirmationAction from '../../../actions/create-confirmation-action.js';
 
 export default class RegisterUserController extends ApiController {
   public static async invoke(request: Request, response: Response): Promise<Response> {
@@ -22,9 +22,7 @@ export default class RegisterUserController extends ApiController {
     
     await AssignRolesToUserTask.run(user, ['user']);
     
-    const userConfirmation = await CreateUserConfirmationSubAction.run(user);
-    
-    // await SendRegisterMailAction.run(user.email, userConfirmation.code);
+    await CreateConfirmationAction.run(user);
     
     request.body = {
       client_id: authConfig.clientId.toString(),

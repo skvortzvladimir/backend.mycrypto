@@ -1,10 +1,10 @@
 import { Repository } from 'typeorm';
-import { UserConfirmation } from '../models/UserConfirmation.js';
-import getUserConfirmationRepository from '../data/repositories/user-confirmation-repository.js';
-import { User } from '../../user/models/user.js';
+import { UserConfirmation } from '../../authorization/models/UserConfirmation.js';
+import getUserConfirmationRepository from '../../authorization/data/repositories/user-confirmation-repository.js';
+import { User } from '../models/user.js';
 import SubAction from '../../../../ship/parents/sub-actions/sub-action.js';
 
-export default class CreateUserConfirmationSubAction extends SubAction {
+export default class CreateConfirmationSubAction extends SubAction {
   public static async run(
     user: User
   ): Promise<UserConfirmation> {
