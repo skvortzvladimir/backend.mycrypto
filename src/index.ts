@@ -3,6 +3,8 @@ import appConfig from './configs/app-config.js';
 import cookieParser from 'cookie-parser';
 import validatorInitializationMiddleware from './app/ship/middlewares/validator-initialization-middleware.js';
 import Router from './app/ship/support/router.js';
+import adminConfig from './configs/admin-config.js';
+import { Admin } from './app/ship/support/admin.js';
 
 let app: Express = express();
 const host: string = appConfig.host;
@@ -15,6 +17,10 @@ app.set('trust proxy', true);
 
 app = Router.boot(app);
 
+app = await Admin.boot(app);
+const adminRootPath: string = adminConfig.adminRootPath;
+
 app.listen(port, host, () => {
   console.log(`[server]: Server is running at http://${ host }:${ port }`);
+  console.log(`[admin]: Admin started on http://${ host }:${ port }${ adminRootPath }`);
 });
