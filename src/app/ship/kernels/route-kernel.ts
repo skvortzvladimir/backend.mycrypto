@@ -7,6 +7,7 @@ import registerUser from "../../containers/user-section/user/ui/api/routes/regis
 import checkChainabuse from "../../containers/aml-section/chainabuse/ui/api/routes/check-chainabuse.js";
 import listReview from "../../containers/exchanger-section/review/ui/api/routes/list-review.js";
 import createReview from "../../containers/exchanger-section/review/ui/api/routes/create-review.js";
+import listExchanger from "../../containers/exchanger-section/exchanger/ui/api/routes/list-exchanger.js";
 
 export default class RouteKernel
 {
@@ -21,5 +22,7 @@ export default class RouteKernel
 
     listReview,
     createReview,
+
+    listExchanger,
   ];
 };

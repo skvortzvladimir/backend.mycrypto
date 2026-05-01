@@ -11,6 +11,7 @@ export class CreateExchangersTable1776670803155 implements MigrationInterface {
       Schema.unsignedBigInt('you_receive_in_usdt'),
       Schema.unsignedBigInt('min_limit'),
       Schema.unsignedBigInt('max_limit'),
+      Schema.bool('is_monitoring', { default: false }),
       Schema.createdAt(),
       Schema.updatedAt(),
     ]);

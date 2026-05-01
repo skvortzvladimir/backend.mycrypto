@@ -28,4 +28,7 @@ export class Exchanger extends ModelHasTimestamps {
   
   @Column()
   max_limit!: number;
+
+  @Column({ default: false })
+  is_monitoring!: boolean;
 }
