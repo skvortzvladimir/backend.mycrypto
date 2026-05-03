@@ -14,9 +14,6 @@ export default async function getUserRepository(): Promise<any> {
         where: {id: id},
         relations: {
           roles: true,
-          digiseller_account: true,
-          ggsell_account: true,
-          yandex_market_account: true,
         },
       });
     },
@@ -32,9 +29,6 @@ export default async function getUserRepository(): Promise<any> {
         },
         relations: {
           roles: true,
-          digiseller_account: true,
-          ggsell_account: true,
-          yandex_market_account: true,
         }
       });
     }

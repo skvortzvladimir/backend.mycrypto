@@ -16,6 +16,9 @@ export class Exchanger extends ModelHasTimestamps {
 
   @Column()
   name!: string;
+  
+  @Column()
+  description!: string;
 
   @Column()
   you_pay_in_rub!: number;

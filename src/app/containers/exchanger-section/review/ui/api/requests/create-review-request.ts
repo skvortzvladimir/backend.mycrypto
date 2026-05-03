@@ -7,8 +7,9 @@ export default class CreateReviewRequest extends Request {
     const reviewStatusEnum = Object.values(ReviewStatusEnum);
     
     return Joi.object({
+      exchanger_name: Joi.string().required(),
       description: Joi.string().min(10).max(500).required(),
-      status: Joi.string().valid(reviewStatusEnum).required(),
+      status: Joi.string().valid(...reviewStatusEnum).required(),
     });
   }
 };

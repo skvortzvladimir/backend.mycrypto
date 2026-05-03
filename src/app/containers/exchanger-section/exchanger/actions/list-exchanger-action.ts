@@ -10,9 +10,14 @@ export default class ListExchangerAction extends Action {
   ): Promise<Array<Exchanger>> {
     const repositoryExchanger: Repository<Exchanger> = await getExchangerRepository();
 
-    const exchangers: Array<Exchanger> = await repositoryExchanger.findBy({
-      is_monitoring: type === ExchangerTypesEnum.MONITORING ? true : false,
-    });
+    let exchangers!: Array<Exchanger>;
+    if (type === ExchangerTypesEnum.MONITORING) {
+      exchangers = await repositoryExchanger.findBy({
+        is_monitoring: true,
+      });
+    } else {
+      exchangers = await repositoryExchanger.find();
+    }
 
     return exchangers;
   }

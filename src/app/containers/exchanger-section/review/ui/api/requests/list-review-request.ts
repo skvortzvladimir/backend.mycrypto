@@ -4,11 +4,11 @@ import { ReviewStatusEnum } from '../../../enums/review-status-enum.js';
 
 export default class ListReviewRequest extends Request {
   public rules(): Joi.ObjectSchema {
-    const reviewStatusEnum = Object.values(ReviewStatusEnum);
+    const reviewStatusEnum = [...Object.values(ReviewStatusEnum), 'all'];
     
     return Joi.object({
-      exchanger_id: Joi.number().required(),
-      status: Joi.string().valid(reviewStatusEnum).optional(),
+      exchanger_name: Joi.string().required(),
+      status: Joi.string().valid(...reviewStatusEnum).optional(),
     });
   }
 };

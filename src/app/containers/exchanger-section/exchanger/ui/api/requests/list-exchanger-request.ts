@@ -7,7 +7,7 @@ export default class ListExchangerRequest extends Request {
     const exchangerTypesEnum = Object.values(ExchangerTypesEnum);
     
     return Joi.object({
-      type: Joi.string().valid(exchangerTypesEnum).optional(),
+      type: Joi.string().valid(...exchangerTypesEnum).optional(),
     });
   }
 };

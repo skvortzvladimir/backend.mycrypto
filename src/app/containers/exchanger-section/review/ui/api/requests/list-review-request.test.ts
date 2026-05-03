@@ -7,7 +7,7 @@ describe('ListReviewRequest', () => {
 
   test('Валидация корректного payload', () => {
     const payload = {
-      exchanger_id: 1,
+      exchanger_name: 'asd',
       status: 'positive',
     };
 
@@ -17,7 +17,7 @@ describe('ListReviewRequest', () => {
     expect(value).toEqual(payload);
   });
 
-  test('Выдает ошибку - отсутствует exchanger_id', () => {
+  test('Выдает ошибку - отсутствует exchanger_name', () => {
     const payload = {
       status: 'positive',
     };
@@ -25,6 +25,18 @@ describe('ListReviewRequest', () => {
     const { error } = schema.validate(payload);
 
     expect(error).toBeDefined();
-    expect(error?.details[0]?.path).toEqual(['exchanger_id']);
+    expect(error?.details[0]?.path).toEqual(['exchanger_name']);
+  });
+
+  test('Выдает ошибку - отсутствует не тот status', () => {
+    const payload = {
+      exchanger_name: 'asd',
+      status: 'neutral',
+    };
+
+    const { error } = schema.validate(payload);
+
+    expect(error).toBeDefined();
+    expect(error?.details[0]?.path).toEqual(['status']);
   });
 });

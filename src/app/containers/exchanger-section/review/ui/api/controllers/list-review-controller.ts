@@ -8,7 +8,8 @@ import ListReviewTransformer from '../transformers/list-review-transformer.js';
 export default class ListReviewController extends ApiController {
   public static async invoke(request: Request, response: Response): Promise<Response> {
     return response.status(HttpStatuses.OK).json(this.transform(await ListReviewAction.run(
-      request.validator.integer('exchanger_id') as number,
+      request.validator.input('exchanger_name'),
+      request.validator.input('status'),
     ), ListReviewTransformer));
   }
 };

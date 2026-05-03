@@ -9,6 +9,7 @@ export default class CreateReviewController extends ApiController {
   public static async invoke(request: Request, response: Response): Promise<Response> {
     await CreateReviewAction.run(
       request.user as User,
+      request.validator.input('exchanger_name'),
       request.validator.input('description'),
       request.validator.input('status'),
     );
