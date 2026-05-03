@@ -18,6 +18,7 @@ type AppConfig = {
   frontUrl: string,
   superAdminEmail: string,
   superAdminPassword: string,
+  sessionSecret: string,
 };
 
 const appConfig: AppConfig = {
@@ -34,6 +35,7 @@ const appConfig: AppConfig = {
   frontUrl: process.env.APP_FRONT_URL || '127.0.0.1',
   superAdminEmail: process.env.SUPER_ADMIN_EMAIL as string,
   superAdminPassword: process.env.SUPER_ADMIN_PASSWORD as string,
+  sessionSecret: process.env.SESSION_SECRET as string,
 };
 
 export default appConfig;

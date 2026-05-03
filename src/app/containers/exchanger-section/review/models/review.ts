@@ -2,6 +2,7 @@ import {Column, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, ty
 import ModelHasTimestamps from '../../../../ship/parents/models/model-has-timestamps.js';
 import { User } from '../../../user-section/user/models/user.js';
 import { Exchanger } from '../../exchanger/models/exchanger.js';
+import type { ReviewStatusEnum } from '../enums/review-status-enum.js';
 
 @Entity('reviews')
 @Index('reviews_user_exchanger_unique', ['user_id', 'exchanger_id'], { unique: true })
@@ -11,6 +12,9 @@ export class Review extends ModelHasTimestamps {
 
   @Column()
   description!: string;
+
+  @Column()
+  status!: ReviewStatusEnum;
 
   @Column()
   user_id!: number;

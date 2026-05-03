@@ -7,6 +7,7 @@ export class CreateReviewsTable1776671148253 implements MigrationInterface {
     await Schema.createTable(queryRunner, 'reviews', [
       Schema.id(),
       Schema.text('description'),
+      Schema.string('status'),
       Schema.unsignedBigInt('user_id'),
       Schema.unsignedBigInt('exchanger_id'),
       Schema.createdAt(),

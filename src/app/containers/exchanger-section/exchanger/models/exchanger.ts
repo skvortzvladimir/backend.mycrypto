@@ -16,6 +16,9 @@ export class Exchanger extends ModelHasTimestamps {
 
   @Column()
   name!: string;
+  
+  @Column()
+  description!: string;
 
   @Column()
   you_pay_in_rub!: number;
@@ -28,4 +31,7 @@ export class Exchanger extends ModelHasTimestamps {
   
   @Column()
   max_limit!: number;
+
+  @Column({ default: false })
+  is_monitoring!: boolean;
 }
